@@ -1,10 +1,12 @@
 from fastapi import APIRouter, Depends
 from typing import Annotated
+from funcs.harem_report import get_harem_report
 from models.users import User
 from funcs.group_status import get_stats_daily, resize_and_convert_to_base64
 from funcs.users import get_current_active_user
 from fastapi import Depends
 from models.group_stats import StatsDaily
+from models.harem_report import HaremReport
 
 import os
 
@@ -16,6 +18,16 @@ async def read_group_stats(
 ):
     stats = await get_stats_daily()
     return stats
+
+@GroupStatsRoutes.get("/harem_report/", response_model=HaremReport)
+async def harem_report(
+    current_user: Annotated[User, Depends(get_current_active_user)],
+):
+    data = await get_harem_report()
+    if data is None:
+        # Puedes lanzar HTTPException 404 o devolver un mensaje
+        return {}
+    return data
 
 # @GroupStatsRoutes.post("/upload")
 # async def upload_image(
