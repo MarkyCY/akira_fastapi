@@ -1,5 +1,4 @@
 from models.users import UserInDB, User
-from funcs.settings import verify_password, get_password_hash
 from models.token import TokenData
 import jwt
 import os
@@ -26,7 +25,6 @@ oauth2_scheme = OAuth2PasswordBearer(
 
 SECRET_KEY = os.getenv('SECRET_KEY')
 ALGORITHM = os.getenv('ALGORITHM')
-GLOBAL_PASS = os.getenv('GLOBAL_PASS')
 
 
 async def get_user(user_id: int):
@@ -105,15 +103,6 @@ async def get_user(user_id: int):
 
     if user:
         return UserInDB(**user[0])
-
-
-async def authenticate_user(user_id: int, password: str):
-    user = await get_user(user_id)  # Busca al usuario en la base de datos
-    if not user:
-        return 404  # Retorna False si el usuario no existe
-    if not verify_password(password, get_password_hash(GLOBAL_PASS)):
-        return 401  # Retorna False si la contraseña no coincide
-    return user  # Retorna el usuario si se autentica correctamente
 
 
 async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):

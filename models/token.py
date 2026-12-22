@@ -9,3 +9,7 @@ class Token(BaseModel):
 class TokenData(BaseModel):
     user_id: int
     scopes: list[str]
+
+
+class TelegramAuthRequest(BaseModel):
+    init_data: str
