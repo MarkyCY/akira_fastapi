@@ -78,7 +78,7 @@ class TestTelegramInitDataValidation(unittest.TestCase):
 
     def test_rejects_future_auth_date(self):
         now = 1700000000
-        init_data = build_signed_init_data(user_id=873919300, auth_date=1700000120)
+        init_data = build_signed_init_data(user_id=873919300, auth_date=1700000360)
 
         with self.assertRaises(TelegramAuthError) as ctx:
             validate_telegram_init_data(

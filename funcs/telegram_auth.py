@@ -6,7 +6,7 @@ import time
 from urllib.parse import parse_qsl
 
 DEFAULT_INIT_DATA_MAX_AGE_SECONDS = 3600
-MAX_CLOCK_SKEW_SECONDS = 60
+MAX_CLOCK_SKEW_SECONDS = 300
 
 
 class TelegramAuthError(Exception):
@@ -77,7 +77,7 @@ def validate_telegram_init_data(
     current_time = int(time.time()) if now is None else now
     allowed_age = _get_max_age_seconds(max_age_seconds)
     if auth_date > current_time + MAX_CLOCK_SKEW_SECONDS:
-        raise _unauthorized("auth_date inválido")
+        raise _unauthorized("auth_date en el futuro")
     if current_time - auth_date > allowed_age:
         raise _unauthorized("initData expirado")
 
